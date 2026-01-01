@@ -1,0 +1,338 @@
+:root {
+  --bg-header: #2c3e50;
+  --bg-nav: #34495e;
+  --bg-footer: #2c3e50;
+  --bg-card: #ffffff;
+  --text-main: #333333;
+  --text-invert: #ffffff;
+  --accent: #3498db;
+  --danger: #e74c3c;
+}
+
+/* Layout Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Full Height Jendela */
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+}
+
+/* --- Area Konten Tengah --- */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px; /* Lebar kotak login */
+    text-align: center;
+}
+
+/* Memperbesar Judul Login */
+.login-card h2 {
+    font-size: 60px; /* Kira-kira 2x ukuran standar h2 */
+    margin-bottom: 25px;
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* Mengatur area konten utama agar mengisi sisa layar */
+.login-wrapper {
+    display: flex;
+    justify-content: center; /* Mengetengahkan secara horizontal */
+    align-items: center;     /* Mengetengahkan secara vertikal */
+    height: 100vh; /* Tinggi layar dikurangi header & footer */
+    width: 100%;
+}
+
+/* Container Form agar Presisi */
+.card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: 1px solid #e0e0e0;
+    max-width: 100%;
+}
+
+/* Judul Form lebih besar dan bersih */
+.card h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #2c3e50;
+    border-left: 6px solid #3498db;
+    padding-left: 15px;
+}
+
+/* Pengaturan Layout Form Input */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Jarak antar input agar tidak menempel */
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Label huruf lebih besar dan tebal */
+.form-field label {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #34495e;
+}
+
+/* Kotak Input Tebal dan Rapi */
+.form-field input, 
+.form-field select {
+    width: 100%;
+    padding: 12px; /* Padding luas agar input terasa besar */
+    font-size: 1rem;
+    border: 3px solid #cbd5e0; /* Garis input lebih tebal */
+    border-radius: 10px;
+    background-color: #f8fafc;
+    transition: all 0.3s ease;
+}
+
+/* Efek Fokus saat input diklik */
+.form-field input:focus, 
+.form-field select:focus {
+    border-color: #3498db;
+    background-color: #ffffff;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+}
+
+/* Tombol Simpan Transaksi Dibuat Lebih Besar */
+.btn-primary {
+    width: 100%;
+    padding: 22px; /* Dibuat sangat besar dan mencolok */
+    font-size: 1rem; /* Huruf diperbesar */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+    transition: transform 0.2s, background 0.3s;
+}
+
+/* Efek saat tombol ditekan */
+.btn-primary:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Memperbesar Label dan Input */
+.form-group {
+    margin-bottom: 15px;
+    
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.btn-simpan {
+    width: 100%;
+    padding: 12px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Memperbesar Tombol Login */
+.btn-login {
+    width: 100%;
+    padding: 20px;
+    font-size: 2rem; /* Font tombol diperbesar */
+    font-weight: bold;
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #34495e;
+}
+/* Header & Navigasi */
+.app-header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px 40px;
+    width: 100%;
+}
+
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    width: 80px; /* Sesuai instruksi gambar */
+    height: auto;
+}
+
+.app-title {
+    color: white;
+    font-size: 2.5rem; /* Font diperbesar */
+    font-style: italic; /* Font miring */
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.app-nav {
+    background-color: #34495e;
+    padding: 10px 40px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.app-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.app-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 15px;
+}
+
+/* Konten Utama */
+.content-wrapper {
+    flex: 1; /* Mendorong footer ke bawah */
+    padding: 20px;
+    max-width: 100%;
+}
+
+.summary-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.total-number {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2980b9;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dua kolom di laptop */
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+    border: 1px solid #e1e8ed;
+}
+
+/* Tabel Styling */
+.table-fancy {
+    width: 100%;
+    border-collapse: separate;
+    margin-top: 25px;
+    font-size: 0.9rem; /* Perbesar teks tabel */
+}
+
+.table-fancy th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 18px;
+    text-align: left;
+}
+
+.table-fancy td {
+    padding: 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.profit-text {
+    color: #27ae60;
+    font-weight: 500;
+}
+
+.table-total {
+    background-color: #f8f9fa;
+    font-size: 1rem;
+}
+
+/* Footer */
+.app-footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    margin-top: auto; /* Memastikan posisi di dasar jendela */
+}

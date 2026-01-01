@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi - ESPORT KAMIL GAMING STORE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  
+  <header class="app-header">
+    <div class="logo-wrap">
+      <img src="Logo.png" alt="Logo Aplikasi" class="logo"> 
+      <h1 class="app-title">ESPORT KAMIL GAMING STORE</h1>
+    </div>
+    <nav class="app-nav">
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="transaksi.html" class="active">Transaksi</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <section class="summary-section">
+      <div class="summary-box">
+        <h3>Total Transaksi Keseluruhan</h3>
+        
+      </div>
+    </section>
+
+    <div class="grid-two">
+      <section class="card">
+        <h2>Form Input Transaksi</h2>
+        <form id="transaksiForm" class="form-grid">
+          <div class="form-field">
+            <label for="nama">Nama Produk/Brand</label>
+            <input type="text" id="nama" name="nama" placeholder="Contoh: ASUS ROG Zephyrus G14">
+          </div>
+          <div class="form-field">
+            <label for="jumlah">Jumlah Unit</label>
+            <input type="number" id="jumlah" name="jumlah" min="1" placeholder="Contoh: 2">
+          </div>
+          <div class="form-field">
+            <label for="kategori">Kategori Laptop</label>
+            <select id="kategori" name="kategori">
+              <option value="">-- Pilih Kategori --</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Ultrabook">Ultrabook</option>
+              <option value="Business">Business</option>
+              <option value="Student">Student</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <button type="submit" class="btn-primary">Simpan (SAVE)</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Grafik Penjualan per Kategori</h2>
+        <canvas id="chartJumlah"></canvas>
+      </section>
+    </div>
+
+    <section class="card full-width-card">
+      <h2>Data Penjualan & Analisis Keuntungan</h2>
+      <div class="table-responsive">
+        <table class="table-fancy">
+          <thead>
+            <tr>
+              <th>Brand & Model</th>
+              <th>Kategori</th>
+              <th>Harga Unit</th>
+              <th>Terjual</th>
+              <th>Total Omzet</th>
+              <th>Estimasi Keuntungan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ASUS ROG Zephyrus</strong></td>
+              <td>Gaming</td>
+              <td>Rp 20.000.000</td>
+              <td>40</td>
+              <td>Rp 800.000.000</td>
+              <td class="profit-text">Rp 80.000.000</td>
+            </tr>
+            <tr>
+              <td><strong>MacBook Air M2</strong></td>
+              <td>Ultrabook</td>
+              <td>Rp 15.000.000</td>
+              <td>30</td>
+              <td>Rp 450.000.000</td>
+              <td class="profit-text">Rp 45.000.000</td>
+            </tr>
+            <tr>
+              <td><strong>Lenovo Legion 5</strong></td>
+              <td>Gaming</td>
+              <td>Rp 18.000.000</td>
+              <td>35</td>
+              <td>Rp 630.000.000</td>
+              <td class="profit-text">Rp 63.000.000</td>
+            </tr>
+            <tr>
+              <td><strong>HP Pavilion</strong></td>
+              <td>Student</td>
+              <td>Rp 9.000.000</td>
+              <td>25</td>
+              <td>Rp 225.000.000</td>
+              <td class="profit-text">Rp 22.500.000</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="table-total">
+              <td colspan="3"><strong>GRAND TOTAL</strong></td>
+              <td><strong>130</strong></td>
+              <td><strong>Rp 2.105.000.000</strong></td>
+              <td><strong>Rp 210.500.000</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2025 Admin Kamil Laptop | Esport Kamil Gaming Store</p>
+  </footer>
+
+  <script>
+    const ctx = document.getElementById('chartJumlah').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Gaming', 'Ultrabook', 'Business', 'Student'],
+        datasets: [{
+          label: 'Unit Terjual',
+          data: [75, 30, 25, 25],
+          backgroundColor: ['#e74c3c','#3498db','#2ecc71','#f1c40f']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
+      }
+    });
+  </script>
+</body>
+</html>
